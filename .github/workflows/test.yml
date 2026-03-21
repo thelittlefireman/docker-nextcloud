@@ -31,9 +31,9 @@ jobs:
       fail-fast: false
       matrix:
         docker_file:
-          - Dockerfile-30
           - Dockerfile-31
           - Dockerfile-32
+          - Dockerfile-33
         dir:
           - mysql
           - pgsql
@@ -41,10 +41,10 @@ jobs:
     steps:
       -
         name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
       -
         name: Build
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v7
         with:
           source: .
           targets: image-local
